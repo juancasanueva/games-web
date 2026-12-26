@@ -1,0 +1,214 @@
+---
+import type { Entry, Shelf } from '../data/arrange';
+import Icon from './Icon.astro';
+
+interface Props {
+  shelves: Shelf[];
+  apps: Entry[];
+}
+
+const { shelves, apps } = Astro.props;
+const total = shelves.reduce((sum, shelf) => sum + shelf.entries.length, 0);
+const paid = shelves.flatMap((shelf) => shelf.entries).filter((entry) => !entry.free).length;
+const price = paid === 0 ? 'all free to download' : `all but ${paid === 1 ? 'one' : paid} free to download`;
+---
+
+<section id="iphone">
+  <div class="intro">
+    <h2>iPhone and iPad</h2>
+    <p>{total} games, {price}. The first one came out in 2011, and yes, it was about a granny.</p>
+  </div>
+
+  <div class="groups">
+    {
+      shelves.map((shelf) => (
+        <div class="group" style={`--count: ${shelf.entries.length}`}>
+          <h3>{shelf.title}</h3>
+          <ul>
+            {shelf.entries.map((entry, index) => (
+              <li style={`--i: ${index}`}>
+                <a href={`https://apps.apple.com/app/id${entry.id}`}>
+                  <span class="tile"><Icon id={entry.id} size={176} /></span>
+                  <strong>{entry.name}</strong>
+                </a>
+                {entry.line && <p>{entry.line}</p>}
+                <span class="when">
+                  {entry.year}
+                  {!entry.free && ', paid'}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<section class="apps" id="apps">
+  <div class="intro">
+    <h2>And the useful ones</h2>
+    <p>When I am not making pigs fly, I make apps. These {apps.length} are on the App Store too.</p>
+  </div>
+  <ul>
+    {
+      apps.map((app) => (
+        <li>
+          <a href={`https://apps.apple.com/app/id${app.id}`}>
+            <span class="tile"><Icon id={app.id} size={64} /></span>
+            <span>
+              <strong>{app.name}</strong>
+              {app.line}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  section {
+    padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+  }
+
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .intro p {
+    font-size: 1.2em;
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+    font-stretch: 82%;
+    line-height: 1.02;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover strong {
+    text-decoration: underline;
+  }
+
+  .group {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .groups {
+    display: grid;
+    gap: clamp(3rem, 5vw, 5rem) 1.5rem;
+  }
+
+  .group ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+
+  .group .tile {
+    display: block;
+    width: min(100%, 11rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .group strong {
+    font-family: var(--display);
+    font-weight: 750;
+    font-size: 1.1rem;
+    line-height: 1.15;
+  }
+
+  .group p {
+    margin-top: 0.35rem;
+    line-height: 1.4;
+  }
+
+  .when {
+    color: var(--plum-soft);
+    font-size: 0.92rem;
+  }
+
+  .apps {
+    background: var(--plum);
+    color: var(--pink-light);
+  }
+
+  .apps h2 {
+    font-size: clamp(2.2rem, 5vw, 5rem);
+  }
+
+  .apps ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1.6rem 2rem;
+  }
+
+  .apps a {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    line-height: 1.35;
+  }
+
+  .apps strong {
+    display: block;
+  }
+
+  /* Every group is as wide as its games, so small groups share a row. */
+  @media (min-width: 801px) {
+    .groups {
+      --columns: 6;
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    }
+
+    .group {
+      grid-column: span min(var(--count), var(--columns));
+      grid-template-columns: subgrid;
+      align-content: start;
+    }
+
+    .group h3,
+    .group ul {
+      grid-column: 1 / -1;
+    }
+
+    .group ul {
+      grid-template-columns: subgrid;
+    }
+
+    .group .tile {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .groups {
+      --columns: 8;
+    }
+  }
+
+  /* The home screen's jiggle, for the icon under the pointer. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    a:hover .tile {
+      animation: jiggle 0.26s ease-in-out infinite alternate;
+    }
+
+    @keyframes jiggle {
+      from {
+        transform: rotate(-2deg);
+      }
+
+      to {
+        transform: rotate(2deg);
+      }
+    }
+  }
+</style>

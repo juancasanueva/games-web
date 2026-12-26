@@ -1,0 +1,54 @@
+---
+import Granny from '../components/Granny.astro';
+import Hairpin from '../components/Hairpin.astro';
+import Madrid from '../components/Madrid.astro';
+import Numhop from '../components/Numhop.astro';
+import Phone from '../components/Phone.astro';
+import Rind from '../components/Rind.astro';
+import Shelf from '../components/Shelf.astro';
+import Skyline from '../components/Skyline.astro';
+import saved from '../data/apps.json';
+import { arrangeApps, arrangeGames } from '../data/arrange';
+import { appLines, gameGroups } from '../data/ios';
+import Base from '../layouts/Base.astro';
+
+const phoneGames = saved.filter((app) => app.game).length;
+---
+
+<Base
+  title="Games by Juan Casanueva"
+  description={`Granny vs Zombies 3D, Runaway Rind, Hairpin Havoc, numhop, Skyline Flight, a bike ride through Madrid, and ${phoneGames} games for iPhone and iPad.`}
+>
+  <Shelf phoneGames={phoneGames} />
+  <main>
+    <Granny />
+    <Rind />
+    <Hairpin />
+    <Numhop />
+    <Skyline />
+    <Madrid />
+    <Phone shelves={arrangeGames(saved, gameGroups)} apps={arrangeApps(saved, appLines)} />
+  </main>
+  <footer>
+    <a href="https://juancasanueva.com/">juancasanueva.com</a>
+    <a href="https://github.com/juancasanueva">GitHub</a>
+    <a href="https://apps.apple.com/developer/id427769040">App Store</a>
+  </footer>
+</Base>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    padding: 1.5rem var(--gutter) 2.5rem;
+    background: var(--plum);
+    color: var(--pink-light);
+  }
+
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+</style>

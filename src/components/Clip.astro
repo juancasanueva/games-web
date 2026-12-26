@@ -1,0 +1,100 @@
+---
+interface Props {
+  src: string;
+  poster: string;
+  label: string;
+}
+
+const { src, poster, label } = Astro.props;
+---
+
+<div class="clip">
+  <video src={src} poster={poster} aria-label={label} width="1280" height="720" muted loop playsinline preload="none"></video>
+  <button type="button" aria-label="Play video" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+      <path class="to-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"></path>
+      <path class="to-play" d="M7 4v16l13-8z"></path>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .clip {
+    position: relative;
+  }
+
+  video {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  button {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    padding: 0;
+    background: var(--ink);
+    color: var(--ground);
+    cursor: pointer;
+  }
+
+  button:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+
+  button:focus-visible {
+    outline-color: var(--ground);
+    outline-offset: -6px;
+  }
+
+  .playing .to-play,
+  .clip:not(.playing) .to-pause {
+    display: none;
+  }
+</style>
+
+<script>
+  // Clips play while they are on screen, unless the visitor paused them or prefers less motion.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const clip of document.querySelectorAll<HTMLElement>('.clip')) {
+    const video = clip.querySelector('video')!;
+    const button = clip.querySelector('button')!;
+    let wanted = !still;
+    let visible = false;
+
+    const update = () => {
+      // Play is refused in some battery-saving modes; the poster and the button remain.
+      if (wanted && visible) video.play().catch(() => {});
+      else video.pause();
+    };
+    const show = () => {
+      clip.classList.toggle('playing', !video.paused);
+      button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    };
+
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      wanted = video.paused;
+      update();
+    });
+    video.addEventListener('play', show);
+    video.addEventListener('pause', show);
+    // Sent by a control that has just changed the video's source.
+    clip.addEventListener('clip:change', update);
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry!.isIntersecting;
+        update();
+      },
+      { threshold: 0.25 },
+    ).observe(clip);
+  }
+</script>

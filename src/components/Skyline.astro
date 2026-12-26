@@ -1,0 +1,142 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import cape from '../assets/skyline/city-cape.jpg';
+import nyc from '../assets/skyline/city-nyc.jpg';
+import paris from '../assets/skyline/city-paris.jpg';
+import rio from '../assets/skyline/city-rio.jpg';
+import sf from '../assets/skyline/city-sf.jpg';
+import Clip from './Clip.astro';
+
+const shots: { id: string; name: string; shot: ImageMetadata }[] = [
+  { id: 'sf', name: 'San Francisco', shot: sf },
+  { id: 'nyc', name: 'New York', shot: nyc },
+  { id: 'paris', name: 'Paris', shot: paris },
+  { id: 'rio', name: 'Rio de Janeiro', shot: rio },
+  { id: 'cape', name: 'Cape Town', shot: cape },
+];
+const cities = await Promise.all(
+  shots.map(async ({ id, name, shot }) => ({
+    name,
+    clip: `/media/skyline-${id}.mp4`,
+    poster: (await getImage({ src: shot, width: 1280 })).src,
+  })),
+);
+const first = cities[0]!;
+---
+
+<section class="game" id="skyline">
+  <div class="film">
+    <Clip src={first.clip} poster={first.poster} label={`A jet flies over ${first.name}.`} />
+  </div>
+  <div class="cities" role="group" aria-label="Choose a city to fly over">
+    {
+      cities.map((city, index) => (
+        <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-clip={city.clip} data-poster={city.poster}>
+          {city.name}
+        </button>
+      ))
+    }
+  </div>
+  <div class="intro">
+    <h2>Skyline Flight</h2>
+    <div class="text">
+      <p>A desktop flight simulator with 18 jets and five real cities. Fly under the Golden Gate, circle the Eiffel Tower at night, or land on an aircraft carrier. It all works offline.</p>
+      <div class="actions">
+        <a class="play" href="https://skyline-flight-web.vercel.app/">See Skyline Flight</a>
+      </div>
+      <p class="note">There is no public download yet.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .game {
+    --ground: var(--skyline);
+    --ink: var(--skyline-ink);
+  }
+
+  .film :global(video) {
+    max-height: 88svh;
+  }
+
+  .cities {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .cities button {
+    flex: 1 1 auto;
+    min-height: 3.5rem;
+    padding: 0.75rem 1rem;
+    border: 0;
+    background: none;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1rem, 1.7vw, 1.6rem);
+    font-stretch: 75%;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: font-stretch 0.45s var(--out);
+  }
+
+  .cities button:hover {
+    font-stretch: 90%;
+  }
+
+  .cities button[aria-pressed='true'] {
+    background: var(--ground);
+    color: var(--ink);
+    font-stretch: 112%;
+  }
+
+  .cities button:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .intro {
+    display: grid;
+    gap: 2rem clamp(2rem, 6vw, 7rem);
+    padding: clamp(3rem, 6vw, 5rem) var(--gutter) clamp(3.5rem, 8vw, 7rem);
+  }
+
+  .text {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 801px) {
+    .intro {
+      grid-template-columns: 5fr 7fr;
+      align-items: end;
+    }
+
+    .intro h2 {
+      grid-column: 2;
+      grid-row: 1;
+      text-align: right;
+      font-size: clamp(4rem, 9.5vw, 10.5rem);
+      line-height: 1.1;
+    }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('#skyline')!;
+  const clip = section.querySelector<HTMLElement>('.clip')!;
+  const video = section.querySelector('video')!;
+  const buttons = section.querySelectorAll<HTMLButtonElement>('.cities button');
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      video.poster = button.dataset.poster!;
+      video.src = button.dataset.clip!;
+      video.setAttribute('aria-label', `A jet flies over ${button.textContent!.trim()}.`);
+      clip.dispatchEvent(new Event('clip:change'));
+    });
+  }
+</script>

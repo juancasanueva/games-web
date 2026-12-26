@@ -1,0 +1,296 @@
+[
+  {
+    "id": 427769037,
+    "name": "Granny vs Zombies HD",
+    "game": true,
+    "free": true,
+    "year": 2011
+  },
+  {
+    "id": 442950324,
+    "name": "Aircraft Recognition Quiz",
+    "game": true,
+    "free": false,
+    "year": 2012
+  },
+  {
+    "id": 498286384,
+    "name": "Aircraft Recognition Quiz Lite",
+    "game": true,
+    "free": true,
+    "year": 2012
+  },
+  {
+    "id": 828887794,
+    "name": "Tap the Pig",
+    "game": true,
+    "free": true,
+    "year": 2014
+  },
+  {
+    "id": 979341900,
+    "name": "Run Chicken, Run",
+    "game": true,
+    "free": true,
+    "year": 2015
+  },
+  {
+    "id": 987094512,
+    "name": "Spaceship Joyride!",
+    "game": true,
+    "free": true,
+    "year": 2015
+  },
+  {
+    "id": 987105256,
+    "name": "Tap The Pig 2: Pigs Glide",
+    "game": true,
+    "free": true,
+    "year": 2015
+  },
+  {
+    "id": 1163881302,
+    "name": "Granny vs Zombies 2-the return",
+    "game": true,
+    "free": true,
+    "year": 2017
+  },
+  {
+    "id": 1487530492,
+    "name": "Jump Piggy, Jump",
+    "game": true,
+    "free": true,
+    "year": 2025
+  },
+  {
+    "id": 6470146819,
+    "name": "Aircraft Photos Quiz!",
+    "game": true,
+    "free": true,
+    "year": 2023
+  },
+  {
+    "id": 6471914703,
+    "name": "Flags & Countries Quiz!",
+    "game": true,
+    "free": true,
+    "year": 2023
+  },
+  {
+    "id": 6477824810,
+    "name": "Celebrities Quiz",
+    "game": true,
+    "free": true,
+    "year": 2024
+  },
+  {
+    "id": 6738222876,
+    "name": "Subs-Tracker",
+    "game": false,
+    "free": true,
+    "year": 2024
+  },
+  {
+    "id": 6738704712,
+    "name": "tasks-todo",
+    "game": false,
+    "free": true,
+    "year": 2024
+  },
+  {
+    "id": 6751645506,
+    "name": "Time-Tracker!",
+    "game": false,
+    "free": true,
+    "year": 2025
+  },
+  {
+    "id": 6753220858,
+    "name": "Day-Planner!",
+    "game": false,
+    "free": true,
+    "year": 2025
+  },
+  {
+    "id": 6753925077,
+    "name": "Expendly",
+    "game": false,
+    "free": true,
+    "year": 2025
+  },
+  {
+    "id": 6754329622,
+    "name": "Counter-Point",
+    "game": false,
+    "free": true,
+    "year": 2025
+  },
+  {
+    "id": 6754703924,
+    "name": "Simple-Budget!",
+    "game": false,
+    "free": true,
+    "year": 2025
+  },
+  {
+    "id": 6755080282,
+    "name": "Simple-Tasks!",
+    "game": false,
+    "free": true,
+    "year": 2025
+  },
+  {
+    "id": 6755549602,
+    "name": "Travel-Budget",
+    "game": false,
+    "free": true,
+    "year": 2025
+  },
+  {
+    "id": 6756228485,
+    "name": "Travel-Planner",
+    "game": false,
+    "free": true,
+    "year": 2025
+  },
+  {
+    "id": 6756957424,
+    "name": "Airfield Frenzy",
+    "game": true,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6759577446,
+    "name": "Axe!",
+    "game": true,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6760590281,
+    "name": "MadridGol",
+    "game": false,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6761021371,
+    "name": "Ki-note",
+    "game": false,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6761441491,
+    "name": "Pet Atelier",
+    "game": false,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6761916763,
+    "name": "Upkr",
+    "game": false,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6763764461,
+    "name": "Daily Game Rush",
+    "game": true,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6767030374,
+    "name": "Plant!",
+    "game": false,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6772284541,
+    "name": "Shelf!",
+    "game": false,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6774193778,
+    "name": "Subs-Tracker 2",
+    "game": false,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6777064051,
+    "name": "Padel-Tracker",
+    "game": false,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6780212512,
+    "name": "Calories-Tracker",
+    "game": false,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6782085166,
+    "name": "Fridge!",
+    "game": false,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6785009715,
+    "name": "Life-Ops",
+    "game": false,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6794835479,
+    "name": "Fuse! Color Merge Puzzle",
+    "game": true,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6813959682,
+    "name": "Nueve9 - Sudokus with color",
+    "game": true,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6838344497,
+    "name": "Hairpin Havoc",
+    "game": true,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6840566232,
+    "name": "Tank Tantrum: Pixel Arena",
+    "game": true,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6841083438,
+    "name": "Apex GP: Pixel Racing",
+    "game": true,
+    "free": true,
+    "year": 2026
+  },
+  {
+    "id": 6847250883,
+    "name": "Granny vs Zombies 3D",
+    "game": true,
+    "free": true,
+    "year": 2026
+  }
+]

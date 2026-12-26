@@ -1,0 +1,164 @@
+---
+import { Image } from 'astro:assets';
+import night from '../assets/numhop/starry-night.jpg';
+import meadow from '../assets/numhop/sunny-meadow.jpg';
+
+/** A question from the game, with the four answers it offers. */
+const answers = [68, 58, 72, 168];
+const right = 68;
+---
+
+<section class="game" id="numhop">
+  <div class="intro">
+    <h2>numhop</h2>
+    <p>A 3D platformer for two siblings who are not at the same level in maths. Jump into a crystal and it asks you a question for your age. Get it right and you keep the controller. Get it wrong and you lose a life and your turn.</p>
+    <div class="actions">
+      <a class="play" href="https://github.com/juancasanueva/omarchy-numhop/releases/latest">Get it for Omarchy</a>
+      <a href="https://github.com/juancasanueva/omarchy-numhop">GitHub</a>
+    </div>
+    <p class="note">Omarchy Linux. One or two players, ages 6 to 12, in English and Spanish.</p>
+  </div>
+  <div class="worlds">
+    <Image src={meadow} alt="Pip the fox runs through Sunny Meadow towards a purple Grumble, under a row of crystal blocks." widths={[480, 960, 1261]} sizes="(max-width: 800px) 50vw, 32vw" />
+    <Image src={night} alt="Bolt the robot in Starry Night, with a crystal block overhead and a Grumble ahead." widths={[480, 960, 1261]} sizes="(max-width: 800px) 50vw, 32vw" />
+  </div>
+  <div class="quiz" data-right={right}>
+    <h3 id="sum">74 − 6 = <span class="result">?</span></h3>
+    <div class="answers" role="group" aria-labelledby="sum">
+      {answers.map((answer) => <button type="button">{answer}</button>)}
+    </div>
+    <p role="status">Your turn. Age 8 level.</p>
+  </div>
+</section>
+
+<style>
+  .game {
+    --ground: var(--numhop);
+    --ink: var(--numhop-ink);
+    display: grid;
+  }
+
+  .intro {
+    display: grid;
+    align-content: center;
+    gap: 1.5rem;
+    padding: clamp(3rem, 6vw, 5rem) var(--gutter);
+  }
+
+  .worlds {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .worlds img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .quiz {
+    display: grid;
+    gap: 1.25rem 3rem;
+    padding: clamp(2rem, 4vw, 3.5rem) var(--gutter);
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .quiz h3 {
+    font-size: clamp(3rem, 8vw, 8rem);
+    font-stretch: 100%;
+    white-space: nowrap;
+  }
+
+  .result {
+    color: var(--granny-pop);
+  }
+
+  .answers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .answers button {
+    min-height: clamp(3.5rem, 6vw, 5.5rem);
+    padding: 0;
+    border: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.3rem, 2.6vw, 2.4rem);
+    cursor: pointer;
+    transition: font-stretch 0.35s var(--out);
+  }
+
+  .answers button:hover {
+    font-stretch: 125%;
+  }
+
+  .answers button.correct {
+    background: var(--granny-pop);
+  }
+
+  .answers button.wrong {
+    background: none;
+    color: var(--ground);
+    text-decoration: line-through;
+  }
+
+  /* Room for two lines, so an answer does not move the page. */
+  .quiz p {
+    min-height: 2lh;
+  }
+
+  @media (min-width: 801px) {
+    .game {
+      grid-template-columns: minmax(20rem, 5fr) 8fr;
+    }
+
+    .intro {
+      padding-right: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .intro h2 {
+      font-size: clamp(3.6rem, 7.4vw, 9rem);
+    }
+
+    .quiz {
+      grid-column: 1 / -1;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+    }
+
+    .quiz h3 {
+      grid-row: 1 / 3;
+    }
+
+    .answers {
+      align-self: end;
+    }
+
+    .quiz p {
+      align-self: start;
+    }
+  }
+</style>
+
+<script>
+  const quiz = document.querySelector<HTMLElement>('#numhop .quiz')!;
+  const result = quiz.querySelector('.result')!;
+  const status = quiz.querySelector('[role="status"]')!;
+
+  for (const button of quiz.querySelectorAll<HTMLButtonElement>('.answers button')) {
+    button.addEventListener('click', () => {
+      const answer = button.textContent!.trim();
+      const correct = answer === quiz.dataset.right;
+      button.classList.add(correct ? 'correct' : 'wrong');
+      if (correct) result.textContent = answer;
+      status.textContent = correct
+        ? 'Correct! 14 − 6 is 8, carry the 1, and 7 − 1 is 6. You keep the controller.'
+        : `Not ${answer}. In the game, that is a life gone and your sibling’s turn.`;
+    });
+  }
+</script>

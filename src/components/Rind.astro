@@ -1,0 +1,107 @@
+---
+import { getImage, Image } from 'astro:assets';
+import poster from '../assets/rind/drive-poster.jpg';
+import truck from '../assets/rind/truck-side.png';
+import Clip from './Clip.astro';
+
+const still = await getImage({ src: poster, width: 1120 });
+---
+
+<section class="game" id="rind">
+  <h2>Runaway Rind</h2>
+  <div class="film">
+    <Clip src="/media/rind.mp4" poster={still.src} label="The dairy truck bounces along a forest track with cheese in the back." />
+  </div>
+  <div class="text">
+    <p>Haul cheese, eggs, live goats, long logs and an open vat of milk over the Alps in a tired dairy truck. Drive carefully and everything arrives. Drive fast and you are paid for the time, if there is anything left in the back.</p>
+    <div class="actions">
+      <a class="play" href="https://runaway-rind.juancasanueva.com/">Get it free</a>
+      <a href="https://github.com/juancasanueva/godot-truck">GitHub</a>
+    </div>
+    <p class="note">Windows, macOS and Linux</p>
+  </div>
+  <div class="road" aria-hidden="true">
+    <Image class="truck" src={truck} alt="" widths={[480, 800, 1200]} sizes="(max-width: 800px) 70vw, 40vw" />
+  </div>
+</section>
+
+<style>
+  .game {
+    --ground: var(--rind);
+    --ink: var(--rind-ink);
+    display: grid;
+    gap: 2rem;
+    padding: clamp(3rem, 7vw, 6rem) var(--gutter) 0;
+    overflow: clip;
+  }
+
+  .text {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+  }
+
+  .film {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .road {
+    margin-inline: calc(-1 * var(--gutter));
+    border-bottom: clamp(1rem, 2vw, 2rem) solid var(--ink);
+  }
+
+  .truck {
+    width: clamp(16rem, 40vw, 40rem);
+    margin-left: 8%;
+  }
+
+  @media (min-width: 801px) {
+    .game {
+      grid-template-columns: minmax(18rem, 5fr) 8fr;
+      column-gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    h2 {
+      grid-column: 1 / -1;
+      font-size: clamp(4rem, 11vw, 15rem);
+      font-stretch: 104%;
+      white-space: nowrap;
+    }
+
+    .film {
+      grid-area: 2 / 2;
+      margin-left: 0;
+    }
+
+    .road {
+      grid-column: 1 / -1;
+      margin-top: clamp(-9rem, -7vw, -2rem);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .truck {
+      margin-left: 2%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .truck {
+        animation: drive linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+    }
+
+    @keyframes drive {
+      from {
+        transform: translateX(-70%);
+      }
+
+      to {
+        transform: translateX(75%);
+      }
+    }
+  }
+</style>

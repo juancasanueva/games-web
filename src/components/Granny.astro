@@ -1,0 +1,76 @@
+---
+import { getImage, Image } from 'astro:assets';
+import poster from '../assets/granny/poster.jpg';
+import title from '../assets/granny/title.webp';
+import Clip from './Clip.astro';
+
+const still = await getImage({ src: poster, width: 1280 });
+---
+
+<section class="game" id="granny">
+  <div class="film">
+    <Clip src="/media/granny.mp4" poster={still.src} label="Granny fights off crowds of zombies at the funfair." />
+  </div>
+  <h2><Image src={title} alt="Granny vs Zombies 3D" widths={[420, 720, 1104]} sizes="(max-width: 800px) 70vw, 40vw" /></h2>
+  <div class="text">
+    <p>Seven districts, 56 waves of zombies and one granny with a jam cannon. When the campaign is over, Endless Mode finds out how long she can really last.</p>
+    <div class="actions">
+      <a class="play" href="https://granny3d.juancasanueva.com/">Get it free</a>
+      <a href="https://apps.apple.com/app/id6847250883">App Store</a>
+      <a href="https://github.com/juancasanueva/godot-granny-vs-zombies-3d">GitHub</a>
+    </div>
+    <p class="note">Windows, macOS, Linux, iPhone and iPad</p>
+  </div>
+</section>
+
+<style>
+  .game {
+    --ground: var(--granny);
+    --ink: var(--granny-ink);
+    --pop: var(--granny-pop);
+    display: grid;
+    padding-bottom: 3.5rem;
+  }
+
+  h2 {
+    width: min(70vw, 24rem);
+    margin: -14% 0 1.5rem var(--gutter);
+    z-index: 1;
+  }
+
+  .text {
+    display: grid;
+    gap: 1.5rem;
+    padding-inline: var(--gutter);
+  }
+
+  @media (min-width: 801px) {
+    .game {
+      grid-template-columns: 66% 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+      padding-bottom: 0;
+    }
+
+    .film {
+      grid-area: 1 / 1 / 3 / 2;
+    }
+
+    .film :global(.clip) {
+      height: 100%;
+    }
+
+    /* The logo leans into the picture. */
+    h2 {
+      grid-area: 1 / 2;
+      width: auto;
+      margin: clamp(2rem, 5vw, 5rem) var(--gutter) 1.5rem clamp(-14rem, -13vw, -6rem);
+    }
+
+    .text {
+      grid-area: 2 / 2;
+      align-content: start;
+      padding: 0 var(--gutter) clamp(2.5rem, 5vw, 5rem) 0;
+    }
+  }
+</style>

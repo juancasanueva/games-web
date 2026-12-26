@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import aurora from '../assets/hairpin/aurora-ridge.png';
+import dune from '../assets/hairpin/dune-sprint.png';
+import ember from '../assets/hairpin/ember-oval.png';
+import glacier from '../assets/hairpin/glacier-pass.png';
+import iron from '../assets/hairpin/iron-harbor.png';
+import jungle from '../assets/hairpin/jungle-twist.png';
+import maple from '../assets/hairpin/maple-loop.png';
+import neon from '../assets/hairpin/neon-docks.png';
+import orchard from '../assets/hairpin/orchard-ring.png';
+import salt from '../assets/hairpin/salt-flats.png';
+
+const circuits = [
+  { name: 'Orchard Ring', shot: orchard },
+  { name: 'Dune Sprint', shot: dune },
+  { name: 'Neon Docks', shot: neon },
+  { name: 'Glacier Pass', shot: glacier },
+  { name: 'Ember Oval', shot: ember },
+  { name: 'Salt Flats', shot: salt },
+  { name: 'Jungle Twist', shot: jungle },
+  { name: 'Aurora Ridge', shot: aurora },
+  { name: 'Maple Loop', shot: maple },
+  { name: 'Iron Harbor', shot: iron },
+];
+---
+
+<section class="game" id="hairpin">
+  <div class="intro">
+    <h2>Hairpin Havoc</h2>
+    <div class="text">
+      <p>A pixel-art racer about going sideways. Drift to charge a boost, burn nitro on the straights and drop oil in front of nine rivals, or chase your own ghost in Time Trial.</p>
+      <div class="actions">
+        <a class="play" href="https://github.com/juancasanueva/omarchy-hairpin-havoc">Get it for Omarchy</a>
+        <a href="https://apps.apple.com/app/id6838344497">App Store</a>
+      </div>
+      <p class="note">Omarchy Linux, iPhone and iPad. On Omarchy, the menus follow your theme.</p>
+    </div>
+  </div>
+  <ul class="circuits" aria-label="The ten circuits">
+    {
+      circuits.map(({ name, shot }) => (
+        <li>
+          <Image src={shot} alt="" widths={[640, 1280]} sizes="(max-width: 800px) 110vw, 46vw" quality="high" />
+          <span>{name}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .game {
+    --ground: var(--hairpin);
+    --ink: var(--hairpin-ink);
+  }
+
+  .intro {
+    display: grid;
+    gap: 2rem clamp(2rem, 6vw, 7rem);
+    padding: clamp(3rem, 7vw, 6rem) var(--gutter);
+  }
+
+  .text {
+    display: grid;
+    gap: 1.5rem;
+    align-content: end;
+  }
+
+  .circuits {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  li {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+  }
+
+  /* Zoomed past the score, map and nitro panels at the edges of the screenshot. */
+  li img {
+    position: absolute;
+    top: -14%;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: 132%;
+    transform: translateX(-50%);
+    transition: transform 0.8s var(--out);
+  }
+
+  li:hover img {
+    transform: translateX(-50%) scale(1.12) rotate(-3deg);
+  }
+
+  li span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 0.35rem 0.75rem;
+    background: var(--ink);
+    color: oklch(0.95 0.03 138);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 801px) {
+    .intro {
+      grid-template-columns: 7fr 5fr;
+    }
+
+    h2 {
+      font-size: clamp(4rem, 11vw, 12rem);
+      font-stretch: 78%;
+    }
+
+    .circuits {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+</style>

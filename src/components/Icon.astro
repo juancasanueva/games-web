@@ -1,0 +1,23 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  id: number;
+  size: number;
+}
+
+const { id, size } = Astro.props;
+const icons = import.meta.glob<{ default: ImageMetadata }>('../assets/icons/*.jpg', { eager: true });
+const icon = icons[`../assets/icons/${id}.jpg`];
+if (!icon) throw new Error(`No icon for app ${id}. Run "pnpm sync:apps".`);
+---
+
+<Image class="icon" src={icon.default} alt="" width={size} height={size} densities={[1, 2]} />
+
+<style>
+  .icon {
+    width: 100%;
+    border-radius: 22.5%;
+  }
+</style>

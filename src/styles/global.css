@@ -18,6 +18,8 @@
   --skyline-ink: oklch(0.25 0.06 255);
   --madrid: oklch(0.5 0.17 32);
   --madrid-ink: oklch(0.96 0.025 70);
+  --iphone: oklch(0.97 0.012 356);
+  --iphone-ink: var(--plum);
 
   --display: 'Anybody Variable', 'Arial Narrow', sans-serif;
   --body: 'Hanken Grotesk Variable', 'Helvetica Neue', sans-serif;

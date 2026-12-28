@@ -1,22 +1,36 @@
 ---
 import { Image } from 'astro:assets';
 import { games } from '../data/games';
+import Icon from './Icon.astro';
 
 interface Props {
-  phoneGames: number;
+  /** App Store ids of the iPhone and iPad games, newest first. They share the last box. */
+  phoneGames: number[];
 }
 
 const { phoneGames } = Astro.props;
+const boxes = [
+  ...games,
+  {
+    id: 'iphone',
+    spine: 'iPhone and iPad',
+    stretch: 84,
+    platforms: 'iPhone, iPad',
+    pitch: `${phoneGames.length} games for your pocket. Pigs included.`,
+    cover: undefined,
+    focus: '50% 50%',
+  },
+];
 ---
 
 <header>
   <h1>Games by <a href="https://juancasanueva.com/">Juan Casanueva</a></h1>
-  <p>Six big ones on the shelf, and <a href="#iphone">{phoneGames} for iPhone and iPad</a> below.</p>
+  <p>Six big ones, and a last box with <a href="#iphone">all {phoneGames.length} games for iPhone and iPad</a>.</p>
 </header>
 
-<nav class="shelf" aria-label="Games on the shelf" style={`--count: ${games.length}`}>
+<nav class="shelf" aria-label="Games on the shelf" style={`--count: ${boxes.length}`}>
   {
-    games.map((game, index) => (
+    boxes.map((game, index) => (
       <a
         class="box"
         href={`#${game.id}`}
@@ -26,14 +40,23 @@ const { phoneGames } = Astro.props;
           <span class="name">{game.spine}</span>
         </span>
         <span class="cover">
-          <Image
-            src={game.cover}
-            alt=""
-            widths={[480, 960, 1400]}
-            sizes="(max-width: 800px) 45vw, 60vw"
-            loading="eager"
-            fetchpriority={index === 0 ? 'high' : 'auto'}
-          />
+          {game.cover ? (
+            <Image
+              class="art"
+              src={game.cover}
+              alt=""
+              widths={[480, 960, 1400]}
+              sizes="(max-width: 800px) 45vw, 60vw"
+              loading="eager"
+              fetchpriority={index === 0 ? 'high' : 'auto'}
+            />
+          ) : (
+            <span class="icons">
+              {phoneGames.map((id) => (
+                <Icon id={id} size={176} eager />
+              ))}
+            </span>
+          )}
           <span class="blurb">
             <strong>{game.pitch}</strong>
             <span>{game.platforms}</span>
@@ -90,9 +113,17 @@ const { phoneGames } = Astro.props;
     white-space: nowrap;
   }
 
-  .cover img {
+  .art {
     object-fit: cover;
     object-position: var(--focus);
+  }
+
+  .icons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-content: start;
+    gap: 6px;
+    padding: 6px 6px 0 0;
   }
 
   @media (max-width: 800px) {
@@ -102,7 +133,7 @@ const { phoneGames } = Astro.props;
     }
 
     .box {
-      height: clamp(4.5rem, 12svh, 7rem);
+      height: clamp(4.5rem, 10.5svh, 7rem);
     }
 
     .spine {
@@ -121,7 +152,7 @@ const { phoneGames } = Astro.props;
       flex: 1;
     }
 
-    .cover img {
+    .art {
       width: 100%;
       height: 100%;
     }
@@ -133,7 +164,7 @@ const { phoneGames } = Astro.props;
 
   @media (min-width: 801px) {
     .shelf {
-      --spine: clamp(4.75rem, 7.8vw, 9.5rem);
+      --spine: clamp(4.25rem, 6.9vw, 8.5rem);
       --gap: 5px;
       --tall: clamp(25rem, 100svh - 13rem, 50rem);
       container-type: inline-size;
@@ -170,7 +201,7 @@ const { phoneGames } = Astro.props;
 
     .name {
       writing-mode: vertical-rl;
-      font-size: min(var(--spine) * 0.66, var(--tall) * 0.118);
+      font-size: min(var(--spine) * 0.74, var(--tall) * 0.118);
     }
 
     /* The cover keeps its full width, so it is revealed rather than squeezed. */
@@ -180,9 +211,14 @@ const { phoneGames } = Astro.props;
       width: calc(100cqi - var(--count) * var(--spine) - (var(--count) - 1) * var(--gap));
     }
 
-    .cover img {
+    .art {
       width: 100%;
       height: 100%;
+    }
+
+    .icons {
+      gap: clamp(0.5rem, 1vw, 1rem);
+      padding: clamp(1rem, 1.8vw, 2rem) clamp(1rem, 1.8vw, 2rem) 0 0;
     }
 
     .blurb {
@@ -193,11 +229,23 @@ const { phoneGames } = Astro.props;
       background: var(--ground);
     }
 
+    /* The last icons go in under the whole width of the text. */
+    .icons + .blurb {
+      right: 0;
+    }
+
     .blurb strong {
       font-family: var(--display);
       font-weight: 750;
       font-size: clamp(1.1rem, 1.7vw, 1.6rem);
       line-height: 1.15;
+    }
+  }
+
+  /* A tall, narrow cover has room for larger icons. */
+  @media (min-width: 801px) and (orientation: portrait) {
+    .icons {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 

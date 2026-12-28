@@ -12,12 +12,15 @@ import { arrangeApps, arrangeGames } from '../data/arrange';
 import { appLines, gameGroups } from '../data/ios';
 import Base from '../layouts/Base.astro';
 
-const phoneGames = saved.filter((app) => app.game).length;
+const phoneGames = saved
+  .filter((app) => app.game)
+  .sort((a, b) => b.year - a.year || b.id - a.id)
+  .map((app) => app.id);
 ---
 
 <Base
   title="Games by Juan Casanueva"
-  description={`Granny vs Zombies 3D, Runaway Rind, Hairpin Havoc, numhop, Skyline Flight, a bike ride through Madrid, and ${phoneGames} games for iPhone and iPad.`}
+  description={`Granny vs Zombies 3D, Runaway Rind, Hairpin Havoc, numhop, Skyline Flight, a bike ride through Madrid, and ${phoneGames.length} games for iPhone and iPad.`}
 >
   <Shelf phoneGames={phoneGames} />
   <main>

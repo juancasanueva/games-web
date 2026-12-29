@@ -5,9 +5,10 @@ import madrid from '../assets/madrid/gran-via.webp';
 import numhop from '../assets/numhop/sunny-meadow.jpg';
 import rind from '../assets/rind/og.jpg';
 import skyline from '../assets/skyline/hero-1730.jpg';
+import steel from '../assets/steel/key-art.jpg';
 
 export interface Game {
-  id: 'granny' | 'rind' | 'hairpin' | 'numhop' | 'skyline' | 'madrid';
+  id: 'granny' | 'steel' | 'rind' | 'hairpin' | 'numhop' | 'skyline' | 'madrid';
   /** Short enough to print on the spine of a box. */
   spine: string;
   /** Width axis of the spine lettering, so that every title fills its box. */
@@ -29,6 +30,15 @@ export const games: Game[] = [
     pitch: 'Granny brought a jam cannon.',
     cover: granny,
     focus: '78% 50%',
+  },
+  {
+    id: 'steel',
+    spine: 'Steel Dusk',
+    stretch: 122,
+    platforms: 'Try it in your browser',
+    pitch: 'Blue against red, in rain and snow.',
+    cover: steel,
+    focus: '54% 50%',
   },
   {
     id: 'rind',

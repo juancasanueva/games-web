@@ -1,0 +1,208 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage, Image } from 'astro:assets';
+import fog from '../assets/steel/fog.jpg';
+import night from '../assets/steel/night.jpg';
+import noon from '../assets/steel/noon.jpg';
+import poster from '../assets/steel/poster.jpg';
+import snow from '../assets/steel/snow.jpg';
+import Clip from './Clip.astro';
+
+const still = await getImage({ src: poster, width: 1280 });
+/** The same view of Rothenburg, so the four pictures line up into one town. */
+const skies: { name: string; view: ImageMetadata; alt: string }[] = [
+  { name: 'Noon', view: noon, alt: 'The red roofs of Rothenburg at noon.' },
+  { name: 'Rainy night', view: night, alt: 'The same town on a rainy night, with lit windows.' },
+  { name: 'Snow', view: snow, alt: 'The same town under snow.' },
+  { name: 'Fog', view: fog, alt: 'The same town in the fog.' },
+];
+---
+
+<section class="game" id="steel">
+  <div class="film">
+    <Clip src="/media/steel.mp4" poster={still.src} label="Tanks fight over a wheat field, a cathedral square, a snowy town and a rainy park." />
+  </div>
+  <h2>Steel Dusk</h2>
+  <div class="text">
+    <p>Blue against red, in 15 real places in Germany. The streets come from the map, armour is thin at the back, and a tank under a street lamp is seen from afar. Rain, snow and fog spare nobody.</p>
+    <div class="actions">
+      <a class="play" href="https://steel-dusk.juancasanueva.com/">Try a battle</a>
+      <a href="https://github.com/juancasanueva/godot-steel-dusk">GitHub</a>
+    </div>
+    <p class="note">On the website, press “Take command” to fight for Cologne in your browser. The full game is for Windows, macOS, Linux, iPhone and iPad. It has no downloads yet, but you can run it from its source.</p>
+  </div>
+  <ul class="skies">
+    {
+      skies.map(({ name, view, alt }) => (
+        <li>
+          <Image src={view} alt={alt} widths={[960, 1866]} sizes="(max-width: 800px) 180vw, 100vw" quality={65} />
+          <span>{name}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="source">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+</section>
+
+<style>
+  /* Where each sky gives way to the next. Registered, so that the borders can glide. */
+  @property --first {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 25%;
+  }
+
+  @property --second {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 50%;
+  }
+
+  @property --third {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 75%;
+  }
+
+  .game {
+    --ground: var(--steel);
+    --ink: var(--steel-ink);
+    display: grid;
+  }
+
+  h2 {
+    padding: 2rem var(--gutter) 1.5rem;
+  }
+
+  .text {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+    padding: 0 var(--gutter) 3rem;
+  }
+
+  .skies {
+    display: grid;
+    height: clamp(17rem, 38vw, 44rem);
+    overflow: hidden;
+    transition:
+      --first 0.8s var(--out),
+      --second 0.8s var(--out),
+      --third 0.8s var(--out);
+  }
+
+  /* Every sky covers the whole town, and is cut to its share. */
+  .skies li {
+    --from: 0%;
+    --to: 100%;
+    grid-area: 1 / 1;
+    position: relative;
+    min-height: 0;
+    clip-path: inset(0 calc(100% - var(--to)) 0 var(--from));
+  }
+
+  .skies li:nth-child(1) {
+    --to: var(--first);
+  }
+
+  .skies li:nth-child(2) {
+    --from: var(--first);
+    --to: var(--second);
+  }
+
+  .skies li:nth-child(3) {
+    --from: var(--second);
+    --to: var(--third);
+  }
+
+  .skies li:nth-child(4) {
+    --from: var(--third);
+  }
+
+  .skies img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .skies span {
+    position: absolute;
+    bottom: 0;
+    left: var(--from);
+    padding: 0.4rem 0.8rem;
+    background: var(--ink);
+    color: var(--ground);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(0.8rem, 1.5vw, 1.4rem);
+    font-stretch: 75%;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .source {
+    max-width: none;
+    padding: 0.6rem var(--gutter);
+    background: var(--ink);
+    color: var(--ground);
+    font-size: 0.8rem;
+  }
+
+  @media (hover: hover) {
+    .skies:has(li:nth-child(1):hover) {
+      --first: 64%;
+      --second: 76%;
+      --third: 88%;
+    }
+
+    .skies:has(li:nth-child(2):hover) {
+      --first: 12%;
+      --second: 76%;
+      --third: 88%;
+    }
+
+    .skies:has(li:nth-child(3):hover) {
+      --first: 12%;
+      --second: 24%;
+      --third: 88%;
+    }
+
+    .skies:has(li:nth-child(4):hover) {
+      --first: 12%;
+      --second: 24%;
+      --third: 36%;
+    }
+  }
+
+  @media (min-width: 801px) {
+    .game {
+      grid-template-columns: minmax(20rem, 5fr) 8fr;
+      grid-template-rows: auto 1fr;
+    }
+
+    .film {
+      grid-area: 1 / 2 / 3 / 3;
+    }
+
+    .film :global(.clip) {
+      height: 100%;
+    }
+
+    h2 {
+      grid-area: 1 / 1;
+      padding: clamp(2rem, 4vw, 4rem) 1rem 1.5rem var(--gutter);
+      font-size: clamp(4rem, 10.5vw, 12rem);
+      line-height: 0.94;
+    }
+
+    .text {
+      grid-area: 2 / 1;
+      padding: 0 clamp(1.5rem, 3vw, 3rem) clamp(2rem, 4vw, 4rem) var(--gutter);
+    }
+
+    .skies,
+    .source {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

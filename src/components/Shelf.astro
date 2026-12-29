@@ -25,7 +25,7 @@ const boxes = [
 
 <header>
   <h1>Games by <a href="https://juancasanueva.com/">Juan Casanueva</a></h1>
-  <p>Six big ones, and a last box with <a href="#iphone">all {phoneGames.length} games for iPhone and iPad</a>.</p>
+  <p>Seven big ones, and a last box with <a href="#iphone">all {phoneGames.length} games for iPhone and iPad</a>.</p>
 </header>
 
 <nav class="shelf" aria-label="Games on the shelf" style={`--count: ${boxes.length}`}>
@@ -133,7 +133,7 @@ const boxes = [
     }
 
     .box {
-      height: clamp(4.5rem, 10.5svh, 7rem);
+      height: clamp(4rem, 9.1svh, 7rem);
     }
 
     .spine {
@@ -164,7 +164,7 @@ const boxes = [
 
   @media (min-width: 801px) {
     .shelf {
-      --spine: clamp(4.25rem, 6.9vw, 8.5rem);
+      --spine: clamp(3.9rem, 6.2vw, 7.6rem);
       --gap: 5px;
       --tall: clamp(25rem, 100svh - 13rem, 50rem);
       container-type: inline-size;
@@ -201,7 +201,7 @@ const boxes = [
 
     .name {
       writing-mode: vertical-rl;
-      font-size: min(var(--spine) * 0.74, var(--tall) * 0.118);
+      font-size: min(var(--spine) * 0.8, var(--tall) * 0.118);
     }
 
     /* The cover keeps its full width, so it is revealed rather than squeezed. */

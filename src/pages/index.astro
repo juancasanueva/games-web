@@ -7,6 +7,7 @@ import Phone from '../components/Phone.astro';
 import Rind from '../components/Rind.astro';
 import Shelf from '../components/Shelf.astro';
 import Skyline from '../components/Skyline.astro';
+import Steel from '../components/Steel.astro';
 import saved from '../data/apps.json';
 import { arrangeApps, arrangeGames } from '../data/arrange';
 import { appLines, gameGroups } from '../data/ios';
@@ -20,11 +21,12 @@ const phoneGames = saved
 
 <Base
   title="Games by Juan Casanueva"
-  description={`Granny vs Zombies 3D, Runaway Rind, Hairpin Havoc, numhop, Skyline Flight, a bike ride through Madrid, and ${phoneGames.length} games for iPhone and iPad.`}
+  description={`Granny vs Zombies 3D, Steel Dusk, Runaway Rind, Hairpin Havoc, numhop, Skyline Flight, a bike ride through Madrid, and ${phoneGames.length} games for iPhone and iPad.`}
 >
   <Shelf phoneGames={phoneGames} />
   <main>
     <Granny />
+    <Steel />
     <Rind />
     <Hairpin />
     <Numhop />

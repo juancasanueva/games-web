@@ -35,7 +35,7 @@ export const games: Game[] = [
     id: 'steel',
     spine: 'Steel Dusk',
     stretch: 122,
-    platforms: 'Try it in your browser',
+    platforms: 'Windows, macOS, Linux, iPhone, iPad',
     pitch: 'Blue against red, in rain and snow.',
     cover: steel,
     focus: '54% 50%',

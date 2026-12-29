@@ -27,7 +27,7 @@ const price = paid === 0 ? 'all free to download' : `all but ${paid === 1 ? 'one
           <ul>
             {shelf.entries.map((entry, index) => (
               <li style={`--i: ${index}`}>
-                <a href={`https://apps.apple.com/app/id${entry.id}`}>
+                <a href={`https://apps.apple.com/app/id${entry.id}`} target="_blank">
                   <span class="tile"><Icon id={entry.id} size={176} /></span>
                   <strong>{entry.name}</strong>
                 </a>

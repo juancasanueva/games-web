@@ -9,6 +9,7 @@ export const gameGroups: Group[] = [
       987105256: 'Same pig, now with a hang glider and coins to collect.',
       1487530492: 'The pig has lost its wings. It still jumps.',
       979341900: 'Get the chicken to the other side, alone or against a friend.',
+      6852747388: 'Live goats and loose cheese, over the Alps by truck.',
     },
   },
   {

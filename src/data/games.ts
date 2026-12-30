@@ -44,7 +44,7 @@ export const games: Game[] = [
     id: 'rind',
     spine: 'Runaway Rind',
     stretch: 100,
-    platforms: 'Windows, macOS, Linux',
+    platforms: 'Windows, macOS, Linux, iPhone, iPad',
     pitch: 'Cheese over the Alps. Nothing is tied down.',
     cover: rind,
     focus: '50% 50%',

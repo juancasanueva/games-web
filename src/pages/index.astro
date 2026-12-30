@@ -21,7 +21,7 @@ const phoneGames = saved
 
 <Base
   title="Games by Juan Casanueva"
-  description={`Granny vs Zombies 3D, Steel Dusk, Runaway Rind, Hairpin Havoc, numhop, Skyline Flight, a bike ride through Madrid, and ${phoneGames.length} games for iPhone and iPad.`}
+  description={`Granny vs Zombies 3D, Steel Dusk, Runaway Rind, Hairpin Havoc, Skyline Flight, a bike ride through Madrid, numhop, and ${phoneGames.length} games for iPhone and iPad.`}
 >
   <Shelf phoneGames={phoneGames} />
   <main>
@@ -29,9 +29,9 @@ const phoneGames = saved
     <Steel />
     <Rind />
     <Hairpin />
-    <Numhop />
     <Skyline />
     <Madrid />
+    <Numhop />
     <Phone shelves={arrangeGames(saved, gameGroups)} apps={arrangeApps(saved, appLines)} />
   </main>
   <footer>

@@ -8,7 +8,7 @@ import skyline from '../assets/skyline/hero-1730.jpg';
 import steel from '../assets/steel/key-art.jpg';
 
 export interface Game {
-  id: 'granny' | 'steel' | 'rind' | 'hairpin' | 'numhop' | 'skyline' | 'madrid';
+  id: 'granny' | 'steel' | 'rind' | 'hairpin' | 'skyline' | 'madrid' | 'numhop';
   /** Short enough to print on the spine of a box. */
   spine: string;
   /** Width axis of the spine lettering, so that every title fills its box. */
@@ -59,15 +59,6 @@ export const games: Game[] = [
     focus: '50% 40%',
   },
   {
-    id: 'numhop',
-    spine: 'numhop',
-    stretch: 150,
-    platforms: 'Omarchy Linux',
-    pitch: 'Run, jump and do your sums.',
-    cover: numhop,
-    focus: '40% 100%',
-  },
-  {
     id: 'skyline',
     spine: 'Skyline Flight',
     stretch: 98,
@@ -84,5 +75,14 @@ export const games: Game[] = [
     pitch: 'Ride down the Gran Vía at dusk.',
     cover: madrid,
     focus: '50% 60%',
+  },
+  {
+    id: 'numhop',
+    spine: 'numhop',
+    stretch: 150,
+    platforms: 'Omarchy Linux',
+    pitch: 'Run, jump and do your sums.',
+    cover: numhop,
+    focus: '40% 100%',
   },
 ];

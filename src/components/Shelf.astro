@@ -25,7 +25,7 @@ const boxes = [
 
 <header>
   <h1>Games by <a href="https://juancasanueva.com/">Juan Casanueva</a></h1>
-  <p>Seven big ones, and a last box with <a href="#iphone">all {phoneGames.length} games for iPhone and iPad</a>.</p>
+  <p>Eight big ones, and a last box with <a href="#iphone">all {phoneGames.length} games for iPhone and iPad</a>.</p>
 </header>
 
 <nav class="shelf" aria-label="Games on the shelf" style={`--count: ${boxes.length}`}>
@@ -133,7 +133,7 @@ const boxes = [
     }
 
     .box {
-      height: clamp(4rem, 9.1svh, 7rem);
+      height: clamp(3.75rem, 8.1svh, 6.5rem);
     }
 
     .spine {
@@ -164,7 +164,7 @@ const boxes = [
 
   @media (min-width: 801px) {
     .shelf {
-      --spine: clamp(3.9rem, 6.2vw, 7.6rem);
+      --spine: clamp(3.5rem, 5.6vw, 6.9rem);
       --gap: 5px;
       --tall: clamp(25rem, 100svh - 13rem, 50rem);
       container-type: inline-size;

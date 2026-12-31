@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import ene from '../assets/ene/thunder-island.webp';
 import granny from '../assets/granny/granny.webp';
 import hairpin from '../assets/hairpin/ember-oval.png';
 import madrid from '../assets/madrid/gran-via.webp';
@@ -8,7 +9,7 @@ import skyline from '../assets/skyline/hero-1730.jpg';
 import steel from '../assets/steel/key-art.jpg';
 
 export interface Game {
-  id: 'granny' | 'steel' | 'rind' | 'hairpin' | 'skyline' | 'madrid' | 'numhop';
+  id: 'granny' | 'steel' | 'rind' | 'hairpin' | 'skyline' | 'madrid' | 'numhop' | 'ene';
   /** Short enough to print on the spine of a box. */
   spine: string;
   /** Width axis of the spine lettering, so that every title fills its box. */
@@ -84,5 +85,14 @@ export const games: Game[] = [
     pitch: 'Run, jump and do your sums.',
     cover: numhop,
     focus: '40% 100%',
+  },
+  {
+    id: 'ene',
+    spine: 'Eñe y el Gran Borrón',
+    stretch: 62,
+    platforms: 'Coming soon to iPhone and iPad',
+    pitch: 'Nine islands of Spanish, one villain made of ink.',
+    cover: ene,
+    focus: '80% 60%',
   },
 ];

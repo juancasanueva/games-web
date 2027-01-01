@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import cero from '../assets/cero/cover.webp';
 import ene from '../assets/ene/thunder-island.webp';
 import granny from '../assets/granny/granny.webp';
 import hairpin from '../assets/hairpin/ember-oval.png';
@@ -9,7 +10,7 @@ import skyline from '../assets/skyline/hero-1730.jpg';
 import steel from '../assets/steel/key-art.jpg';
 
 export interface Game {
-  id: 'granny' | 'steel' | 'rind' | 'hairpin' | 'skyline' | 'madrid' | 'numhop' | 'ene';
+  id: 'granny' | 'steel' | 'rind' | 'hairpin' | 'skyline' | 'madrid' | 'numhop' | 'ene' | 'cero';
   /** Short enough to print on the spine of a box. */
   spine: string;
   /** Width axis of the spine lettering, so that every title fills its box. */
@@ -94,5 +95,14 @@ export const games: Game[] = [
     pitch: 'Nine islands of Spanish, one villain made of ink.',
     cover: ene,
     focus: '80% 60%',
+  },
+  {
+    id: 'cero',
+    spine: 'Kilómetro Cero',
+    stretch: 92,
+    platforms: 'Coming soon to iPhone and iPad',
+    pitch: 'Seven stars times zero: lights out.',
+    cover: cero,
+    focus: '50% 40%',
   },
 ];

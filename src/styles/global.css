@@ -22,6 +22,9 @@
   --madrid-ink: oklch(0.96 0.025 70);
   --ene: oklch(0.73 0.12 183);
   --ene-ink: oklch(0.24 0.06 283);
+  --cero: oklch(0.42 0.19 287);
+  --cero-ink: oklch(0.97 0.025 85);
+  --cero-pop: oklch(0.82 0.155 78);
   --iphone: oklch(0.97 0.012 356);
   --iphone-ink: var(--plum);
 
